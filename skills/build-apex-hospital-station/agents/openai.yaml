@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Apex Hospital Station"
+  short_description: "Build and prove playable Apex SF2 clinical stations"
+  default_prompt: "Use $build-apex-hospital-station to build, resume, or validate one Apex SF2 hospital clinical station while preserving the proven locomotion chain."
