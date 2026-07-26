@@ -1,0 +1,44 @@
+schema_version: 1
+skill: wire-gasp-any-character-ue58
+engine:
+  required_association: "5.8"
+source:
+  pawn: DISCOVER_NATIVE_GASP_PAWN
+  mesh_component: CharacterMesh0
+  skeletal_mesh: SKM_UEFN_Mannequin
+  hidden_in_game: true
+  visible: true
+  tick_policy: AlwaysTickPoseAndRefreshBones
+target:
+  character_asset: DISCOVER
+  body_mesh: DISCOVER
+  target_ik_rig: DISCOVER
+  retargeter: DISCOVER_UEFN_TO_TARGET
+  body_owner: GASP_PAWN_PREFERRED
+  source_mode: CustomSkeletalMeshComponent
+  source_component: CharacterMesh0
+  followers: RUNTIME_LEADER_POSE_TO_BODY
+metahuman_ue58:
+  required_target_rig_package: /Game/MetaHumans/Common/Common/Rigs/IK_Metahuman_Retarget
+  normal_retargeter: /Game/MetaHumans/Common/Common/Rigs/RTG_UEFN_to_Metahuman_nrw
+  overweight_retargeter: /Game/MetaHumans/Common/Common/Rigs/RTG_UEFN_to_Metahuman_ovw
+  generic_anim_blueprint: /Game/Blueprints/RetargetedCharacters/ABP_GenericRetarget
+  retargeter_tag_index: 0
+acceptance:
+  real_input_displacement_cm_min: 100
+  target_bones_must_change:
+    - upperarm_l
+    - thigh_l
+    - spine_03
+  samples_min: 3
+  accessed_none_max: 0
+  missing_dependency_errors_max: 0
+  gpu_crashes_max: 0
+  second_run_required: true
+release_freeze:
+  hash_assets: true
+  create_proven_working_copies: true
+  experiments_use_duplicates_only: true
+  rollback_on_constant_target_bones: true
+fallback:
+  show_native_gasp_source_if_target_fails: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wire GASP to Any Character UE 5.8"
+  short_description: "Portable GASP retargeting with runtime proof"
+  default_prompt: "Use $wire-gasp-any-character-ue58 to wire GASP locomotion into this Unreal Engine 5.8 character and prove it at runtime."
