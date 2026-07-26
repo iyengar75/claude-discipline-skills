@@ -58,3 +58,10 @@ The skill includes OpenAI agent metadata, a portable YAML manifest for Cowork/Cl
 ## Sync safety
 
 The local CPHS/Obsidian mirror is the durable checkpoint. The `obsidianNotes` Git repository contains extensive pre-existing staged deletions/reappearances and must not be committed until its index is reconciled without losing owner work.
+
+Scoped GitHub publication completed:
+
+- Repository: `iyengar75/claude-discipline-skills`
+- Branch: `agent/pause-sf2-portable-gasp-skill`
+- Commit: `dc4740d`
+- Draft PR creation was attempted, but the connected token does not have `createPullRequest` permission. The pushed branch is preserved and ready for review or manual PR creation.
