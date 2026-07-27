@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex BlendCap SF2"
+  short_description: "Deploy BlendCap motion into Apex SF2"
+  default_prompt: "Use $codex-blendcap-sf2 to process and deploy a clinical examination capture into Apex SF2."

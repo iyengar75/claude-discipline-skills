@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Code BlendCap SF2"
+  short_description: "Run BlendCap-to-SF2 from Claude Code"
+  default_prompt: "Use $claude-code-blendcap-sf2 to process and deploy a clinical examination capture into Apex SF2."

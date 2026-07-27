@@ -1,0 +1,4 @@
+interface:
+  display_name: "BlendCap to Unreal MoCap"
+  short_description: "Headless BlendCap-to-Unreal capture pipeline"
+  default_prompt: "Use $run-blendcap-unreal-mocap to preflight, capture, validate, and hand off a clinical examination motion clip to Unreal Engine."
