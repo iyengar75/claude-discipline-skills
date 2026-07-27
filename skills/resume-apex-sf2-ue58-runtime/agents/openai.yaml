@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Apex SF2 UE5.8"
+  short_description: "Resume the verified SF2 UE5.8 runtime checkpoint"
+  default_prompt: "Use $resume-apex-sf2-ue58-runtime to resume Apex SF2 from the verified native-retarget checkpoint."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repair SF2 MetaHuman Dependencies"
+  short_description: "Restore missing UE5.8 MetaHuman packages safely"
+  default_prompt: "Use $repair-sf2-metahuman-dependencies to restore and validate the missing Apex SF2 MetaHuman dependencies."
