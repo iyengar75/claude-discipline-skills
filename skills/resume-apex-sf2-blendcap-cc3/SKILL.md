@@ -1,6 +1,6 @@
 ---
 name: resume-apex-sf2-blendcap-cc3
-description: Resume, validate, preview, or extend the Apex_SF_2 BlendCap doctor-motion workflow and its Reallusion CC3_Base_Plus retarget. Use when returning to the first-ten-seconds abdominal-exam mocap, importing the CC3 character or animation into Unreal Engine 5.8, repairing FBX root/skeleton mismatches, producing a preview, or pausing and handing off this work across Codex, ChatGPT Desktop, Claude Desktop, or Cowork.
+description: Capture, isolate, retarget, validate, resume, or package BlendCap clinical motion onto a Reallusion CC3_Base_Plus character for Blender and Unreal Engine. Use for standing or supine patient/clinician video mocap, examination-table contact, preserving packed RL materials and textures, preventing twisted/deformed retargets, repairing FBX root/skeleton mismatches, or handing work across Codex, Claude Desktop, and Cowork.
 ---
 
 # Resume Apex SF2 BlendCap CC3
@@ -12,16 +12,18 @@ retarget are complete. Do not rerun them without a new owner request.
 
 1. Read `references/checkpoint.md`.
 2. Read `references/connections.md` before any GitHub or Obsidian action.
-3. Reconcile every claimed asset against disk and the latest Blender/Unreal
+3. For a patient lying on a bed or examination table, read
+   `references/supine-retarget.md`.
+4. Reconcile every claimed asset against disk and the latest Blender/Unreal
    logs. Treat a historical log as history, not proof that an asset still
    exists.
-4. Run the shared BlendCap preflight before any new capture. If
+5. Run the shared BlendCap preflight before any new capture. If
    `ready_for_capture` is false, preserve a command plan and report the new
    capture as `UNRUN`.
-5. If the destination `.blend` is empty, use
+6. If the destination `.blend` is empty, use
    `scripts/build_cc3_target.py` to import a verified CC3 FBX into a clean
    30-fps, 300-frame scene.
-6. Continue the first unfinished owner-requested gate; do not overwrite an
+7. Continue the first unfinished owner-requested gate; do not overwrite an
    accepted capture.
 
 ## Preserve
@@ -45,6 +47,10 @@ retarget are complete. Do not rerun them without a new owner request.
   caches, or generated videos to a public repository.
 - Preserve the original source video outside Git. Commit only scripts,
   manifests without secrets, QC summaries, workflow notes, and hashes.
+- Audit every RL image before retarget. If real textures resolve from a
+  temporary import directory, pack them into a derivative `.blend` and export
+  an adjacent texture payload for Unreal. Never accept a material-degraded
+  character as the animation target.
 
 ## Retarget contract
 
@@ -60,6 +66,12 @@ retarget are complete. Do not rerun them without a new owner request.
 7. Round-trip exported FBX in a clean Blender process. Require one 103-bone
    armature, 15 meshes, finite keys, a 300-frame body action, and eight
    shape-key actions.
+8. Preserve the target armature object transforms and scale. Apply a clinical
+   placement through the keyed `CC_Base_BoneRoot`, not by rotating the skinned
+   armature object or interpolating camera-space translation.
+9. Render sampled overhead and lateral frames before promotion. Reject
+   T-poses, double supine rotations, stretched bounds, quaternion flips, limb
+   swaps, table hovering, or material/image inventory changes.
 
 ## Pause and outward sync
 

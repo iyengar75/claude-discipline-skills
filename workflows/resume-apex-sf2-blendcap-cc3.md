@@ -11,3 +11,6 @@
    interpolate camera-relative root translations between shots.
 8. Update dated memory, package the skill, then mirror and publish explicit
    paths only.
+9. For a supine patient, follow
+   `skills/resume-apex-sf2-blendcap-cc3/references/supine-retarget.md` and
+   `workflows/blendcap-supine-cc3-unreal.md`.
