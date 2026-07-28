@@ -2,8 +2,11 @@
 
 1. Split hard camera cuts into independent solves. For identity isolation,
    prefer the shot where the patient is the only complete dominant person.
-2. Rotate a supine source proxy for inference only when the detector requires
-   an upright subject. Record that transformation.
+2. Prefer an unrotated supine crop whenever the detector can maintain the
+   patient track. Rotating the proxy can make the 3D solver reconstruct an
+   upright person and produce a side-rolled, twisted retarget even when 2D
+   identity tracking improves. If rotation is unavoidable, treat it as a
+   fixture experiment and reject it unless the Blender proof remains supine.
 3. Export BVH with `--rest-pose tpose` when absolute clinical posture must be
    preserved. `frame0` makes the first captured posture the neutral rest pose
    and can erase the visible examination setup.
@@ -20,7 +23,10 @@
 9. Reject any candidate until overhead and lateral samples show the body lying
    on the table without twisting. Open the derivative in Blender for timeline
    review before replacing the named owner file.
-10. Export the character, table, animation, and adjacent textures. Round-trip
+10. If the face is small or the refine report marks it unreliable, preserve the
+    52-channel NPZ for audit but clear facial animation and keep the RL face
+    neutral. Nominal per-frame detection is not sufficient evidence.
+11. Export the character, table, animation, and adjacent textures. Round-trip
     in a blank Blender process and report FBX's common `1..N` to `2..N+1`
     frame offset without confusing it with a duration error.
 
