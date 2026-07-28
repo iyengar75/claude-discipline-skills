@@ -2,57 +2,37 @@
 
 Updated: 2026-07-28
 
-## Completed
+## Reconciled current state
 
-- BlendCap capture covers seconds 0–10 of `Content/Media/AbdExam_2.mp4`.
-- Capture contains 300 frames at 30 fps.
-- Body, hands, face, root, combined BVH, NPZ, tracking overlay, and diagnostic
-  preview artifacts exist.
-- Reallusion `CC3_Base_Plus` and 243 dependencies were copied from ApexExams
-  into Apex_SF_2 at the same `/Game/RLContent/CC3_Base_Plus` path.
-- Blender baked 53 mapped deformation bones, including both five-finger chains,
-  onto the CC3 hierarchy.
-- Unreal imported the animation onto `CC3_Base_Plus_Skeleton`.
-- Unreal content validation accepted the saved animation asset.
+- Historical Unreal logs prove an animation was imported and validated on
+  2026-07-28, but the previously recorded handoff `.blend`, FBX, and `.uasset`
+  were absent when reconciled later that day. Do not call them current.
+- The source is `C:\Users\lucas\Documents\blender\Media\AbdExam_2.mp4`
+  (3840x2160, 60 fps, 104.211 seconds).
+- A fresh 10-second, 30-fps/300-frame CFR fixture and dry-run command plan exist
+  under `blender\artifacts\AbdExam_Doctor_First10s`.
+- `blender\RL_Blender.blend` is populated with the imported CC3 Base Plus:
+  one 103-bone armature and 16 scene objects, frames 1–300 at 30 fps.
+- BlendCap capture is `UNRUN`: preflight reports no private venv and no required
+  SAM/YOLO model weights.
+- Body, finger, and face retarget are therefore also `UNRUN`.
 
-## Canonical paths
+## Current canonical paths
 
-- Project:
-  `C:\Users\lucas\Documents\Unreal Projects\Apex_SF_2`
-- Source capture:
-  `Saved\Mocap\AbdExam_Doctor_First10s`
-- Animated Blender handoff:
-  `Saved\Mocap\AbdExam_Doctor_First10s\CC3_Base_Plus_AbdExam_First10s_Animated.blend`
-- Baked FBX:
-  `Saved\Mocap\AbdExam_Doctor_First10s\AN_AbdExam_Doctor_First10s_CC3.fbx`
-- Character:
-  `/Game/RLContent/CC3_Base_Plus/CC3_Base_Plus`
-- Skeleton:
-  `/Game/RLContent/CC3_Base_Plus/CC3_Base_Plus_Skeleton`
-- Animation:
-  `/Game/RLContent/CC3_Base_Plus/Motion/Clinical/AN_AbdExam_Doctor_First10s_CC3`
-- Detailed local handoff:
-  `Saved\Mocap\AbdExam_Doctor_First10s\RETARGET_HANDOFF.md`
-
-## Evidence
-
-- Unreal log marker: `APEX_CC3_ANIMATION_IMPORT_OK`
-- Unreal content-validation record names the clinical animation asset.
-- Animation uasset SHA-256:
-  `03266f04e911203ce8ff233876c52d1935b4aaf67a1109879879888be96168cc`
-- Baked FBX SHA-256:
-  `059ffaade94ad03e2653ed4834d14f935f9118d0eb421a655f31278cb8b5ffde`
-- Animated blend SHA-256:
-  `b79f0d271e4ab4ef9f2f236687aada61d4503c6f80ea357dde6c61481fa83db7`
+- Target scene: `C:\Users\lucas\Documents\blender\RL_Blender.blend`
+- Empty-scene backup: `C:\Users\lucas\Documents\blender\RL_Blender.empty-backup.blend`
+- Character FBX:
+  `C:\Users\lucas\Documents\blender\imports\CC3_Base_Plus_1\CC3_Base_Plus.fbx`
+- Fixture:
+  `C:\Users\lucas\Documents\blender\artifacts\AbdExam_Doctor_First10s\AbdExam_2_first10s_30fps.mp4`
+- Plan:
+  `C:\Users\lucas\Documents\blender\artifacts\AbdExam_Doctor_First10s\command-plan.json`
 
 ## Resume point
 
-The next action must be selected by the owner. Likely gates are:
-
-1. Open and visually inspect the animation on the CC3 character in Unreal.
-2. Produce a short Unreal preview render.
-3. Author explicit CC3 facial-curve mapping for the provisional face capture.
-4. Perform contact/IK correction for the provisional lower body.
-
-Do not claim facial completion or lower-body contact quality from the current
-body animation.
+1. Install the purchased BlendCap environment and required models only after
+   license acceptance.
+2. Repeat preflight until `ready_for_capture: true`.
+3. Run the recorded 300-frame plan twice and compare metrics.
+4. Create an explicit BlendCap-to-CC3 bone map and 52-curve facial map.
+5. Bake, validate, and visually review the result before acceptance.

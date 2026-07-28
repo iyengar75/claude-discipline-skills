@@ -12,10 +12,16 @@ accepted character package without a new owner request.
 
 1. Read `references/checkpoint.md`.
 2. Read `references/connections.md` before any GitHub or Obsidian action.
-3. Confirm the destination project and EngineAssociation remain
-   `Apex_SF_2` and UE 5.8.
-4. Reconcile every claimed asset against disk and the latest Unreal log.
-5. Continue the first unfinished owner-requested gate; do not restart capture.
+3. Reconcile every claimed asset against disk and the latest Blender/Unreal
+   logs. Treat a historical log as history, not proof that an asset still
+   exists.
+4. Run the shared BlendCap preflight. If `ready_for_capture` is false, preserve
+   a command plan and report capture/retarget as `UNRUN`.
+5. If the destination `.blend` is empty, use
+   `scripts/build_cc3_target.py` to import a verified CC3 FBX into a clean
+   30-fps, 300-frame scene.
+6. Continue the first unfinished owner-requested gate; do not overwrite an
+   accepted capture.
 
 ## Preserve
 
@@ -30,6 +36,8 @@ accepted character package without a new owner request.
   contract.
 - Never commit licensed BlendCap code, model weights, private media, API keys,
   caches, or generated videos to a public repository.
+- Preserve the original source video outside Git. Commit only scripts,
+  manifests without secrets, QC summaries, workflow notes, and hashes.
 
 ## Retarget contract
 
