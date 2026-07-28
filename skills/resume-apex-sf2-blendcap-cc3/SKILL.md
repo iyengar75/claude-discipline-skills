@@ -5,8 +5,8 @@ description: Resume, validate, preview, or extend the Apex_SF_2 BlendCap doctor-
 
 # Resume Apex SF2 BlendCap CC3
 
-Resume from physical assets and logs; do not rerun capture or overwrite the
-accepted character package without a new owner request.
+Resume from physical assets and logs; the first-ten-seconds capture and CC3
+retarget are complete. Do not rerun them without a new owner request.
 
 ## Start
 
@@ -15,8 +15,9 @@ accepted character package without a new owner request.
 3. Reconcile every claimed asset against disk and the latest Blender/Unreal
    logs. Treat a historical log as history, not proof that an asset still
    exists.
-4. Run the shared BlendCap preflight. If `ready_for_capture` is false, preserve
-   a command plan and report capture/retarget as `UNRUN`.
+4. Run the shared BlendCap preflight before any new capture. If
+   `ready_for_capture` is false, preserve a command plan and report the new
+   capture as `UNRUN`.
 5. If the destination `.blend` is empty, use
    `scripts/build_cc3_target.py` to import a verified CC3 FBX into a clean
    30-fps, 300-frame scene.
@@ -30,10 +31,16 @@ accepted character package without a new owner request.
   dependencies remain valid.
 - Keep the accepted animation at
   `/Game/RLContent/CC3_Base_Plus/Motion/Clinical/AN_AbdExam_Doctor_First10s_CC3`.
-- Treat body and finger motion as accepted for preview.
-- Treat lower-body contact and face animation as provisional.
-- Keep horizontal root motion in-place unless the owner changes the motion
-  contract.
+- The accepted local handoff is 300 frames at 30 fps with 54 mapped body/hand
+  bones, 52 captured face channels, and eight exported CC3 shape-key actions.
+- Keep this take in-place: lock `CC_Base_BoneRoot` translation and transfer hip
+  rotation only. Monocular BVH translation is camera-relative and must not be
+  copied into the CC3 rig as locomotion.
+- The source cuts at video frame 237. Frames 234–241 use an inferred pose
+  transition; missing post-cut face samples hold briefly, then fade neutral.
+- Preserve the body tracking repair report: 48 frames contain inferred body
+  data after the cut, so this is a source-faithful preview, not ground-truth
+  motion for those frames.
 - Never commit licensed BlendCap code, model weights, private media, API keys,
   caches, or generated videos to a public repository.
 - Preserve the original source video outside Git. Commit only scripts,
@@ -50,6 +57,9 @@ accepted character package without a new owner request.
 5. Bind the import explicitly to `CC3_Base_Plus_Skeleton`.
 6. Require a saved `AnimSequence`, a successful content-validation record, and
    visual inspection before declaring a new revision GREEN.
+7. Round-trip exported FBX in a clean Blender process. Require one 103-bone
+   armature, 15 meshes, finite keys, a 300-frame body action, and eight
+   shape-key actions.
 
 ## Pause and outward sync
 
