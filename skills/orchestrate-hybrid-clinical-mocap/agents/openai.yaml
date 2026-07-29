@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hybrid Clinical MoCap Orchestrator"
+  short_description: "Headless BlendCap and Unreal clinical mocap"
+  default_prompt: "Use $orchestrate-hybrid-clinical-mocap to run and validate a headless clinical-examination motion capture."
