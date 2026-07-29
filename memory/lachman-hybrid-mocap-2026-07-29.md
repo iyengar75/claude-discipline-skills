@@ -34,3 +34,22 @@
   smoothness/anatomical review pass.
 - Unreal Editor and Live Link Hub were closed after Capture Data readback.
   Every subsequent solve, reload, and export used `UnrealEditor-Cmd.exe`.
+- Headless proof renders rejected both Unreal body candidates: after a rigid
+  table-basis correction they remained curled/prone instead of reproducing the
+  source's supported supine posture. Restoring the cropped ankle did not fix
+  the result; the two proofs were nearly identical (47.062981 dB PSNR).
+- Accepted workaround: use BlendCap's MHR70 right hip/knee/ankle 2D channel,
+  median-despike it, apply a fourth-order 1 Hz zero-phase Butterworth filter,
+  and bake only the tested calf delta onto the accepted table-aligned CC pose.
+  Freeze all unsupported bones.
+- Constrained candidate metrics: 438 frames at 30 FPS; 15.15365° tested-knee
+  excursion; maximum one-frame step reduced from 11.95499° raw to 0.52937°;
+  Blender and Unreal proof posture passed after a rigid -100 cm Unreal
+  component translation corrected the FBX table-height offset.
+- Accepted Unreal CC animation:
+  `/Game/Apex/Mocap/MSK/Lachman/ConstrainedV1/RL_Lachman_Constrained_V1_Anim`.
+  Proof video SHA-256:
+  `f815680328981e0cb7e5b824e9931acf70969a6528546a724d9ee7a81ff333ed`.
+- MetaHuman retarget remains `UNRUN`: the project has UEFN-to-MetaHuman
+  retargeters but no verified CC-to-UEFN/MetaHuman source retargeter. Do not
+  mislabel the accepted CC playback as a MetaHuman deliverable.
