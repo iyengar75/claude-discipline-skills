@@ -1,0 +1,25 @@
+{
+  "verified": "2026-08-18",
+  "purpose": "text-to-motion and video-mocap replacement for Apex_SF_2 clinical animation",
+  "sources": [
+    {"name": "ARDY", "repo": "https://github.com/nv-tlabs/ardy",
+     "paper": "Autoregressive Diffusion with Hybrid Representation for Interactive Human Motion Generation (SIGGRAPH 2026)",
+     "license": "Apache-2.0 code; NVIDIA Open Model License weights (research + commercial, attribution)",
+     "strength": "precision - text PLUS kinematic constraints (waypoints, full-body keyframes, sparse joint positions/rotations)",
+     "skeletons": {"cskel27": null, "cskel29": "root rest 90.00 deg about -X, 17/29 joints non-identity",
+                   "somaskel30": null, "somaskel77": "root rest 119.89 deg about [0.577,0.577,0.577], 48/77 non-identity",
+                   "g1skel34": "Unitree G1 robot"},
+     "exporter": "NONE - ardy/skeleton/bvh.py is a PARSER only. Build .npz -> BVH yourself.",
+     "vram": "~14 GB fast path (Llama-3-8B text encoder, tested RTX 4090); encoder can run on CPU"},
+    {"name": "MotionBricks", "repo": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+     "subdir": "motionbricks/", "project_page": "https://nvlabs.github.io/motionbricks/",
+     "license": "DUAL - Apache-2.0 source + NVIDIA Open Model License weights. GitHub shows NOASSERTION because its parser cannot read a dual-license file; this is NOT a restriction.",
+     "measured": {"stars": 3361, "last_push": "2026-08-13"},
+     "strength": "speed and variety - smart primitives, zero-shot styles, locomotion; smart objects = character-to-OBJECT",
+     "vendor_advertised": {"skills": "350k+ from BONES-SEED", "fps": 15000, "latency_ms": 2},
+     "preview_released": "2026-04-27"}
+  ],
+  "neither_supports": "two-character interaction (no two-person/multi-char/partner/dyad modules in either)",
+  "blocking_trap": "Both emit rotations in their own rest basis. Copying local rotations onto a target with a different rest basis produced a measured 162.897 deg direction error (backwards knee) that a magnitude-only gate passed. Gate on magnitude AND direction.",
+  "sequencing": "Fix and gate the retarget FIRST, then build the exporter, THEN generate. Every generator feeds the same stage."
+}
