@@ -1,0 +1,137 @@
+{
+  "source": {
+    "file": "Content/Appleys_mp4/Apley's Test  Meniscus Injury.mp4",
+    "resolution": "3840x2160",
+    "fps": 60,
+    "frames": 2336,
+    "duration_s": 38.963,
+    "audio": "Apley's Test  Meniscus Injury.m4a",
+    "read_method": "frame sampling at 2 s + targeted crops; NOT pose estimation",
+    "timing_confidence": "phase boundaries +/- 1.0 s at current sampling density"
+  },
+  "cast": {
+    "examiner": {
+      "label": "Kai",
+      "role": "active",
+      "facial": "REQUIRED (to-camera narration)"
+    },
+    "patient": {
+      "label": "prone subject",
+      "role": "passive",
+      "facial": "not required (face down, turned away)"
+    }
+  },
+  "open_questions": [
+    {
+      "id": "TIBIAL_EXCURSION",
+      "blocking": false,
+      "question": "Is +/-25 deg the correct tibial rotation excursion at 90 deg flexion?",
+      "status": "authored estimate by sf2; structure of the manoeuvre is standard, the magnitude needs a clinical source before this ships as teaching material"
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "intro_narration",
+      "t_start": 0.0,
+      "t_end": 4.0,
+      "examiner_body": "Standing upright behind table, squared to camera. Hands at waist, small open gestures on beat. Weight neutral.",
+      "examiner_gaze": "CAMERA",
+      "examiner_face": "SPEAKING - full viseme track",
+      "patient_body": "Prone, still. Head turned to frame-right (toward camera side). Arms flexed up near head. Both legs extended, knees 0 deg.",
+      "patient_knee_deg": 0,
+      "patient_tibia_deg": 0
+    },
+    {
+      "id": 2,
+      "name": "approach_and_flex",
+      "t_start": 4.0,
+      "t_end": 8.0,
+      "examiner_body": "Steps in, torso pitches forward ~30 deg, reaches down with near hand, grips ankle just above the malleoli, lifts. Second hand joins on the foot.",
+      "examiner_gaze": "LEG",
+      "examiner_face": "SPEAKING - continues narrating while working",
+      "patient_body": "Passive. Knee flexes 0 -> 90 deg. Hips, spine, arms UNCHANGED - the limb is moved, the patient does not move.",
+      "patient_knee_deg": [
+        0,
+        90
+      ],
+      "patient_tibia_deg": 0
+    },
+    {
+      "id": 3,
+      "name": "grind_compression",
+      "t_start": 8.0,
+      "t_end": 16.0,
+      "examiner_body": "Torso leans over the limb, both hands cupped around the HEEL, axial force DOWN through the heel into the joint. Elbows flexed, shoulders loaded. Alternating internal/external tibial rotation while compressed.",
+      "examiner_gaze": "LEG, intermittent glance to CAMERA",
+      "examiner_face": "SPEAKING with concentration - brow slightly drawn, jaw set between phrases",
+      "patient_body": "Knee held 90 deg. Tibia rotates internal/external. No trunk motion.",
+      "patient_knee_deg": 90,
+      "patient_tibia_deg": [
+        -25,
+        25
+      ],
+      "contact": "examiner both hands -> patient LEFT heel, compressive"
+    },
+    {
+      "id": 4,
+      "name": "mid_narration_hold",
+      "t_start": 16.0,
+      "t_end": 26.0,
+      "examiner_body": "Straightens back to upright, squared to camera. ONE hand stays on the shin/ankle holding the limb at 90 deg; free hand gestures on beat.",
+      "examiner_gaze": "CAMERA",
+      "examiner_face": "SPEAKING - full viseme track, most expressive window",
+      "patient_body": "Held at 90 deg, entirely static. This is the longest continuously-static patient window.",
+      "patient_knee_deg": 90,
+      "patient_tibia_deg": 0,
+      "note": "Key authoring win: patient is a single held pose for 10 s. Examiner carries the whole shot."
+    },
+    {
+      "id": 5,
+      "name": "distraction",
+      "t_start": 26.0,
+      "t_end": 34.0,
+      "examiner_body": "Head drops, torso pitches forward again. Both hands grip the ankle and pull UP - axial DISTRACTION, opposite force vector to phase 3. Rotation repeated under distraction.",
+      "examiner_gaze": "LEG",
+      "examiner_face": "CONCENTRATION - minimal speech, effort visible",
+      "patient_body": "Knee held 90 deg, tibia rotates. Slight superior translation of the shin under traction.",
+      "patient_knee_deg": 90,
+      "patient_tibia_deg": [
+        -25,
+        25
+      ],
+      "contact": "examiner both hands -> patient LEFT ankle, distractive"
+    },
+    {
+      "id": 6,
+      "name": "close_and_lower",
+      "t_start": 34.0,
+      "t_end": 38.963,
+      "examiner_body": "Straightens to upright, lowers the limb under control back to the table, releases, squares to camera for the closing line.",
+      "examiner_gaze": "CAMERA",
+      "examiner_face": "SPEAKING - closing statement",
+      "patient_body": "Knee extends 90 -> 0 deg, limb returns to rest.",
+      "patient_knee_deg": [
+        90,
+        0
+      ],
+      "patient_tibia_deg": 0
+    }
+  ],
+  "authoring_notes": {
+    "patient": "6 keyframes total across 39 s. Prone root pose + one driven knee + tibial rotation. No capture needed; extend the existing 240-frame procedural asset to 2336 frames @ 60 fps.",
+    "examiner": "The hard character. Torso pitch alternates upright<->leaning 4 times; hand contact must track the patient's moving ankle/heel.",
+    "contact_constraint": "Examiner hand IK targets constrain to the patient's LEFT ankle/heel socket. Author the PATIENT first, then bind the examiner's hands to that socket so contact is ENFORCED by the rig rather than eyeballed per frame. Phase 3 = compression (force DOWN through the heel); phase 5 = distraction (force UP). Same grip, opposite force vector - do not let them look alike.",
+    "facial": "Examiner face is required in phases 1, 2, 4, 6 (narration to camera) and concentration-only in 3 and 5. Patient face is never seen - turned away and down.",
+    "gate": "Same as the bridge fixtures: delivered vs commanded, magnitude AND direction, plus a negative control that must FAIL."
+  },
+  "laterality": {
+    "tested_side": "LEFT",
+    "tested_bone": "calf_l / LeftLeg",
+    "contact_target": "patient LEFT ankle / heel",
+    "ruled_by": "owner, 2026-08-18, from the source video",
+    "status": "RESOLVED - not blocking",
+    "my_error": "I read the far-side raised leg as the patient's RIGHT. Wrong: prone with head to frame-right is a -90 deg rotation about Y, which leaves the left-right axis unchanged, so patient-left = +Y = into frame = far side = the raised leg. The far leg is the LEFT leg.",
+    "consistency": "Agrees with the V6 record (calf_l 88.9 deg) and with the existing Scripts/Mocap/generated/patient_apleys.bvh, which already drives LeftLeg. No rework."
+  }
+}
